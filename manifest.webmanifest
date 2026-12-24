@@ -1,0 +1,16 @@
+{
+  "name": "بلوكينو — ألغاز المكعبات",
+  "short_name": "بلوكينو",
+  "description": "لعبة ألغاز مكعبات 8×8 بالطول: اسحب الأشكال، امسح الصفوف، واجمع أعلى نتيجة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#150a2b",
+  "theme_color": "#150a2b",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
