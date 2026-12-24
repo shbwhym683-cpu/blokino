@@ -1,6 +1,6 @@
 /* Blokino — offline shell. */
-var CACHE = 'blokino-v3';
-var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './three.module.min.js', './scene3d.js', './app3d.js', './audio.js', './engine.js'];
+var CACHE = 'blokino-v4';
+var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './three.module.min.js', './theme.js', './style.css', './scene3d.js', './app3d.js', './audio.js', './engine.js'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
