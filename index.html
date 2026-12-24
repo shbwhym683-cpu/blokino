@@ -46,6 +46,7 @@ html, body {
   font-family: "Tajawal", "Cairo", "Noto Kufi Arabic", "Droid Arabic Kufi", system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-user-select: none;
   user-select: none;
+  -webkit-touch-callout: none;
   overscroll-behavior: none;
   touch-action: manipulation;
 }
@@ -1101,7 +1102,10 @@ body::before {
   /* ---------- screens ---------- */
   function show(id) {
     var screens = document.querySelectorAll('.screen'), i;
-    for (i = 0; i < screens.length; i++) screens[i].classList.toggle('active', screens[i].id === id);
+    for (i = 0; i < screens.length; i++) {
+      screens[i].classList.toggle('active', screens[i].id === id);
+      screens[i].setAttribute('aria-hidden', screens[i].id === id ? 'false' : 'true');
+    }
     if (id === 'game') layout();
   }
 
