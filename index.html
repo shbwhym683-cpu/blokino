@@ -257,7 +257,8 @@ body::before {
   display: grid;
   grid-template-columns: repeat(8, var(--cell));
   grid-template-rows: repeat(8, var(--cell));
-  gap: 4px;
+  gap: 6px;
+  --depth: calc(var(--cell) * 0.11);
   padding: 10px;
   border-radius: var(--radius);
   background: linear-gradient(180deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .045));
@@ -266,23 +267,33 @@ body::before {
 }
 
 .cell {
-  border-radius: 7px;
-  background: var(--empty);
-  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .12);
-  transition: background .12s ease, transform .12s ease;
+  position: relative;
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .28), rgba(0, 0, 0, .12));
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, .42), inset 0 -1px 0 rgba(255, 255, 255, .05);
+  transition: transform .12s ease, background .12s ease;
   will-change: transform;
 }
 
 .cell.on {
-  background: linear-gradient(180deg, var(--c1), var(--c2));
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45), inset 0 -3px 0 rgba(0, 0, 0, .22);
+  background:
+    radial-gradient(130% 92% at 30% -18%, rgba(255, 255, 255, .62), rgba(255, 255, 255, 0) 62%),
+    linear-gradient(180deg, var(--c1) 0%, var(--c2) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .55),
+    inset 0 0 0 1px rgba(255, 255, 255, .18),
+    inset -3px 0 0 rgba(0, 0, 0, .18),
+    inset 3px 0 0 rgba(0, 0, 0, .06),
+    0 var(--depth) 0 var(--c3),
+    0 calc(var(--depth) + 6px) 10px rgba(0, 0, 0, .45);
+  transform: translateY(calc(var(--depth) * -1));
 }
-.cell.h0 { --c1: #ffd166; --c2: #ef8b00; }
-.cell.h1 { --c1: #ff8fa3; --c2: #e8385c; }
-.cell.h2 { --c1: #b18cff; --c2: #6d2ff0; }
-.cell.h3 { --c1: #6ff0d2; --c2: #12b394; }
-.cell.h4 { --c1: #86cfff; --c2: #1f7fd6; }
-.cell.h5 { --c1: #d4f36a; --c2: #7fb01c; }
+.cell.h0, .pcell.h0 { --c1: #ffe08a; --c2: #ffb02e; --c3: #b96a00; }
+.cell.h1, .pcell.h1 { --c1: #ffa7b8; --c2: #ff5675; --c3: #b41d44; }
+.cell.h2, .pcell.h2 { --c1: #c6aaff; --c2: #8b5cf6; --c3: #5521b0; }
+.cell.h3, .pcell.h3 { --c1: #8bf3dd; --c2: #21c9ab; --c3: #0a7b67; }
+.cell.h4, .pcell.h4 { --c1: #9bd8ff; --c2: #3b9bf0; --c3: #1460a5; }
+.cell.h5, .pcell.h5 { --c1: #dcf68a; --c2: #a3d232; --c3: #65870d; }
 
 .cell.ghost-ok { background: rgba(255, 255, 255, .30); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55); }
 .cell.ghost-bad { background: rgba(255, 90, 110, .28); box-shadow: inset 0 0 0 2px rgba(255, 90, 110, .55); }
@@ -291,12 +302,15 @@ body::before {
   animation: blow .34s ease-out forwards;
 }
 @keyframes blow {
-  0% { transform: scale(1); filter: brightness(1); }
-  35% { transform: scale(1.22); filter: brightness(1.9); }
-  100% { transform: scale(.1); opacity: 0; filter: brightness(2.4); }
+  0% { transform: translateY(calc(var(--depth) * -1)) scale(1); filter: brightness(1); }
+  35% { transform: translateY(calc(var(--depth) * -1)) scale(1.22); filter: brightness(1.9); }
+  100% { transform: translateY(calc(var(--depth) * -1)) scale(.1); opacity: 0; filter: brightness(2.4); }
 }
 .cell.drop { animation: drop .22s ease-out; }
-@keyframes drop { from { transform: scale(.6); opacity: .4; } to { transform: scale(1); opacity: 1; } }
+@keyframes drop {
+  from { transform: translateY(calc(var(--depth) * -2.4)) scale(.7); opacity: .5; }
+  to { transform: translateY(calc(var(--depth) * -1)) scale(1); opacity: 1; }
+}
 
 /* tray */
 .tray {
@@ -332,11 +346,19 @@ body::before {
 .piece.pcell-grid { grid-auto-rows: min-content; }
 
 .pcell {
-  border-radius: 6px;
-  background: linear-gradient(180deg, var(--c1), var(--c2));
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45), inset 0 -3px 0 rgba(0, 0, 0, .22);
+  border-radius: 7px;
+  background:
+    radial-gradient(130% 92% at 30% -18%, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 62%),
+    linear-gradient(180deg, var(--c1) 0%, var(--c2) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .55),
+    inset 0 0 0 1px rgba(255, 255, 255, .16),
+    inset -2px 0 0 rgba(0, 0, 0, .16),
+    0 var(--depth, 3px) 0 var(--c3),
+    0 calc(var(--depth, 3px) + 4px) 7px rgba(0, 0, 0, .4);
+  transform: translateY(calc(var(--depth, 3px) * -1));
 }
-.pcell.empty { background: transparent; box-shadow: none; }
+.pcell.empty { background: none; box-shadow: none; transform: none; }
 
 /* floating piece that follows the finger */
 .floater {
@@ -345,7 +367,7 @@ body::before {
   z-index: 40;
   pointer-events: none;
   display: grid;
-  gap: 4px;
+  gap: 6px;
   filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .5));
   transform: translate(-50%, -50%) scale(1.04);
 }
@@ -733,6 +755,7 @@ body::before {
   var E = window.BlokinoEngine;
   var N = E.SIZE;
   var BEST_KEY = 'blokino.best.v1';
+  var GAP = 6;
 
   var state = {
     board: E.emptyBoard(),
@@ -786,7 +809,7 @@ body::before {
   /* ---------- layout ---------- */
   function layout() {
     var vw = window.innerWidth, vh = window.innerHeight;
-    var pad = 10, gap = 4;
+    var pad = 10, gap = GAP;
     var availW = vw - 26;
     var availH = vh * 0.47;
     var size = Math.min(availW, availH);
@@ -870,6 +893,7 @@ body::before {
     el.style.gridTemplateColumns = 'repeat(' + p.w + ', ' + size + 'px)';
     el.style.gridTemplateRows = 'repeat(' + p.h + ', ' + size + 'px)';
     el.style.gap = '3px';
+    el.style.setProperty('--depth', Math.max(2, Math.round(size * 0.12)) + 'px');
     var r, c, filled;
     for (r = 0; r < p.h; r++) {
       for (c = 0; c < p.w; c++) {
@@ -900,7 +924,8 @@ body::before {
     el.className = 'floater';
     el.style.gridTemplateColumns = 'repeat(' + p.w + ', ' + size + 'px)';
     el.style.gridTemplateRows = 'repeat(' + p.h + ', ' + size + 'px)';
-    el.style.gap = '4px';
+    el.style.gap = GAP + 'px';
+    el.style.setProperty('--depth', Math.max(3, Math.round(size * 0.11)) + 'px');
     var r, c;
     for (r = 0; r < p.h; r++) {
       for (c = 0; c < p.w; c++) {
@@ -919,8 +944,8 @@ body::before {
       idx: idx,
       piece: p,
       id: ev.pointerId,
-      w: p.w * size + (p.w - 1) * 4,
-      h: p.h * size + (p.h - 1) * 4,
+      w: p.w * size + (p.w - 1) * GAP,
+      h: p.h * size + (p.h - 1) * GAP,
       row: null,
       col: null,
       valid: false
